@@ -248,3 +248,9 @@ dd{margin:0;font-size:18px;max-width:28em}
 .sound .off,.quiet .sound .on{display:none}
 .quiet .sound .off{display:inline}
 header .sound{position:static;flex:none;margin-left:auto;width:44px;height:44px;padding:10px;border-color:var(--ink);background:none;color:var(--ink)}
+
+/* The piano at the end of the home page */
+.piano{position:absolute;left:0;top:0;overflow:visible;visibility:hidden;fill:var(--ink);cursor:pointer;touch-action:pan-y}
+.piano>rect:not(.bar){fill:transparent}
+.chapter .cue button{pointer-events:auto;padding:0;border:0;background:none;font:inherit;text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:760px){.chapter.closing .cue{display:block;margin-top:12px;font-size:15px}}

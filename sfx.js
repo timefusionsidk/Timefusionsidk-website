@@ -57,6 +57,7 @@
   const every = (key, ms) => { const now = performance.now(); if (now - (last[key] || 0) < ms) return false; last[key] = now; return true; };
 
   const sounds = {
+    string: i => tone(196 * 2 ** (([0, 2, 4, 7, 9][i % 5] + 12 * Math.floor(i / 5)) / 12), { dur: .7, vol: .2, type: 'triangle', attack: .008 }),
     tap: () => { tone(520, { to: 300, dur: .07, vol: .2 }); noise({ dur: .025, vol: .05, freq: 3200 }); },
     pop: n => tone(step(n), { to: step(n) * 1.6, dur: .11, vol: .2 }),
     unpop: () => tone(440, { to: 220, dur: .11, vol: .16 }),
@@ -81,6 +82,8 @@
     together: () => { noise({ dur: .4, vol: .09, freq: 2500, to: 300, attack: .2 }); [0, 2, 3, 5, 8].forEach(n => tone(step(n), { at: .2, dur: 1.3, vol: .09, type: 'triangle' })); },
   };
   const play = (name, arg) => { if (ready()) sounds[name](arg); };
+
+  window.sfx = { play };
 
   // The mute button.
   const button = document.createElement('button');
@@ -116,7 +119,7 @@
     else if (el.id === 'copy') play('ding');
     else if (el.id === 'nudge') play('splash');
     else if (el.id === 'scatter') play('shuffle');
-    else if (el.id !== 'play') play('tap');
+    else if (el.id !== 'play' && el.id !== 'tune') play('tap');
   });
   addEventListener('change', e => {
     const el = e.target;

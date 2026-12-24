@@ -170,7 +170,9 @@
     const room = narrow || !consent || consent.hidden ? H : H - consent.offsetHeight;
     const base = narrow ? Math.min(H, W * 1.9) : Math.min(room, W * .68);
     S = base * p.zoom;
-    const yaw = p.yaw + spin + lean * .12;
+    // Once it has closed up, the flat logo becomes the piano.
+    const keys = calm.matches ? +(seen > N + .5) : ease(clamp((seen - N - .8) / .2));
+    const yaw = p.yaw + (spin + lean * .12) * (1 - keys);
     cos = Math.cos(yaw); sin = Math.sin(yaw); flat = p.tilt; up = Math.sqrt(1 - flat * flat);
     cx = W * (narrow ? mix(.5, .32, intro * clamp(1 - seen)) : .665);
     const mid = narrow ? mix(.31, .74, 1 - ease(clamp(seen * 1.4))) : .53;
@@ -180,11 +182,11 @@
     for (let n = N - 1; n >= 0; n--) {
       const away = Math.abs(n - p.at);
       const alpha = clamp(p.rest + (1 - p.rest) * ((narrow ? 1.25 : 1.55) - away * 1.15));
-      if (alpha <= .01) continue;
+      if (alpha <= .01 || keys === 1) { labels[n].style.visibility = 'hidden'; continue; }
       const L = layers[n], z = (p.at - n) * (p.gap + THICK * (p.gap > 1 ? 1 : mix(.7, 1, p.gap))) - THICK / 2;
       const y = cy - z * up * S;
       if (y < -H * .5 || y > H * 1.5) continue;
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = alpha * (1 - keys);
       // Fully closed, only the top sheet is face on: the plain white logo.
       const open = clamp(p.gap / 3);
       solid(OUT, z, THICK, L.face, L.side);
@@ -201,6 +203,7 @@
       if (show > .05) tag.style.transform = `translate(${Math.max(...OUT.map(v => px(...v))) + 6}px,${py(36, 40, z + THICK / 2) - 22}px)`;
     }
     ctx.globalAlpha = 1;
+    Object.assign(piano.style, { left: `${px(13, 10)}px`, top: `${py(13, 10, 0)}px`, width: `${24 * S}px`, height: `${37 * S}px`, opacity: keys, visibility: keys > .05 ? 'visible' : 'hidden' });
 
     const at = Math.round(clamp(seen, 0, N + 1)), name = panels[at].dataset.part;
     if (name !== part) { part = name; story.dataset.part = header.dataset.part = name; }
@@ -210,7 +213,7 @@
   let grabbed = false, last = 0;
   const hand = story.querySelector('.sticky');
   hand.addEventListener('pointerdown', e => {
-    if (e.button || e.target.closest('a')) return;
+    if (e.button || e.target.closest('a, .piano')) return;
     grabbed = true; last = e.clientX; hand.setPointerCapture(e.pointerId); wake();
   });
   hand.addEventListener('pointermove', e => {
@@ -219,6 +222,47 @@
     if (calm.matches) wake();
   });
   for (const k of ['pointerup', 'pointercancel']) hand.addEventListener(k, () => { grabbed = false; });
+
+  // The closing piano: each upright bar of the logo is a key.
+  const piano = story.querySelector('.piano');
+  const keys = [...piano.querySelectorAll('.bar')].map(el => ({ el, col: +el.dataset.col, a: +el.dataset.a, b: +el.dataset.b }));
+  const cols = Array.from({ length: 20 }, () => ({ y: 0, v: 0 }));
+  let ringing = false, under = -1;
+  function ring() {
+    let alive = false;
+    for (const c of cols) {
+      c.v = (c.v - c.y * .16) * .93; c.y += c.v;
+      if (Math.abs(c.y) + Math.abs(c.v) > .01) alive = true; else c.y = c.v = 0;
+    }
+    for (const { el, col, a, b } of keys) {
+      const grow = clamp(cols[col].y, -(b - a) * .4, narrow ? 1.4 : 4);
+      el.setAttribute('y', a - grow);
+      el.setAttribute('height', b - a + grow * 2);
+    }
+    ringing = alive;
+    if (alive) requestAnimationFrame(ring);
+  }
+  function strike(i) {
+    window.sfx?.play('string', i);
+    if (calm.matches) return;
+    for (const [j, k] of [[i - 1, .45], [i, 1], [i + 1, .45]]) if (cols[j]) cols[j].v += 1.5 * k;
+    if (!ringing) { ringing = true; requestAnimationFrame(ring); }
+  }
+  // Sweep every key between two pointer positions, so fast drags don't skip any.
+  function sweep(e) {
+    const r = piano.getBoundingClientRect(), c = clamp(Math.floor((e.clientX - r.left) / r.width * 20), 0, 19);
+    if (under < 0) strike(under = c);
+    while (under !== c) strike(under += Math.sign(c - under));
+  }
+  piano.addEventListener('pointerdown', e => { under = -1; sweep(e); });
+  piano.addEventListener('pointermove', sweep);
+  for (const k of ['pointerleave', 'pointerup', 'pointercancel']) piano.addEventListener(k, () => { under = -1; });
+  const tune = [4, 7, 9, 11, 9, 7, 9, 12, 14, 12, 16, 19];
+  let playing = [];
+  story.querySelector('#tune').addEventListener('click', () => {
+    playing.forEach(clearTimeout);
+    playing = tune.map((n, i) => setTimeout(strike, i * 190, n));
+  });
 
   let live = false, frame = 0;
   function loop(now) { frame = 0; draw(now); if (live && !calm.matches) wake(); }
