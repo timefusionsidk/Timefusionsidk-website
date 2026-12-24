@@ -4,12 +4,12 @@
 :root{--paper:#fff;--navy:#0d1640;--soft:#4b557c;--edge:clamp(20px,3.6vw,56px);--display:Anybody,'Arial Black',sans-serif;font:400 17px/1.55 'Instrument Sans',system-ui,sans-serif;color:var(--navy);background:var(--paper)}
 
 /* Each tool owns a colour: ground, ink for text, and mark for the logo. */
-[data-tool=audiolift]{--ground:#2348ef;--ink:#fff;--mark:#fff}
-[data-tool=clipturn]{--ground:#c4b1ff;--ink:#1d0d52;--mark:#4a1fd1}
-[data-tool=clearcut]{--ground:#ff94bb;--ink:#3d0720;--mark:#a30040}
-[data-tool=tempo]{--ground:#ffb41f;--ink:#3b1a00;--mark:#c22e00}
-[data-tool=bodymetric]{--ground:#0b5a45;--ink:#eafff0;--mark:#97eab0}
-[data-tool=vectormint]{--ground:#a5f0cf;--ink:#04352a;--mark:#087a5b}
+[data-tool=audiolift],[data-part=services],[data-part=hero]{--ground:#2348ef;--ink:#fff;--mark:#fff}
+[data-tool=clipturn],[data-part=research]{--ground:#c4b1ff;--ink:#1d0d52;--mark:#4a1fd1}
+[data-tool=clearcut],[data-part=robotics]{--ground:#ff94bb;--ink:#3d0720;--mark:#a30040}
+[data-tool=tempo],[data-part=products]{--ground:#ffb41f;--ink:#3b1a00;--mark:#c22e00}
+[data-tool=bodymetric],[data-part=electronics]{--ground:#0b5a45;--ink:#eafff0;--mark:#97eab0}
+[data-tool=vectormint],[data-part=tools]{--ground:#a5f0cf;--ink:#04352a;--mark:#087a5b}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
