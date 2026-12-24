@@ -153,11 +153,65 @@ dd{margin:0;font-size:18px;max-width:28em}
 .dials output,.dials .say{font-weight:700;font-variant-numeric:tabular-nums;min-width:7.5em}
 .dials p:not(.say){max-width:36em}
 
-/* Contact brief */
-.brief-box label{display:block;font:800 25px/1.2 var(--display);margin-bottom:14px}
-.brief-box textarea{display:block;width:100%;font:inherit;color:inherit;padding:16px;border:2px solid var(--navy);border-radius:14px;resize:vertical}
-.document .brief-box .primary{margin-top:16px}
-.brief-box p{margin-top:16px}
+/* Contact: a t on a pool float, and a note to fill in */
+.shore{--f:clamp(300px,44vh,400px);--line:calc(var(--f)*.89);--sea:#2348ef;position:relative;isolation:isolate;overflow:hidden;background:var(--ground);color:var(--ink);display:grid;grid-template:"hello note" auto "float note" 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);padding:124px var(--edge) 0;min-height:max(740px,calc(100svh - var(--bar,0px)))}
+.hello{grid-area:hello}
+.hello h1{font-size:clamp(60px,min(9vw,16vh),150px)}
+.hello .lead{margin-top:20px;font-size:clamp(18px,1.4vw,20px);line-height:1.45;max-width:29em}
+.sea,.near{grid-row:2;grid-column:1/-1;margin:calc(var(--line) + 22px) calc(var(--edge)*-1) 0;background:var(--sea)}
+.sea{z-index:-1;margin-bottom:-34px}
+.hole{fill:var(--sea)}
+.wave{display:block;width:2400px;max-width:none;height:34px;fill:var(--sea)}
+.wave.far{grid-row:2;grid-column:1/-1;z-index:-1;fill:#5f7dff;margin:calc(var(--line) - 24px) calc(var(--edge)*-1) 0;height:60px}
+.near{margin-top:calc(var(--line) + 26px);z-index:1;pointer-events:none;position:relative}
+.near .wave{position:absolute;left:0;bottom:calc(100% - 1px)}
+.wave.deep{grid-row:3;grid-column:1/-1;margin:-20px calc(var(--edge)*-1) -1px;fill:var(--navy);z-index:3;pointer-events:none;height:52px}
+.floaty{grid-area:float;top:22px;position:relative;height:var(--f);width:100%;max-width:620px}
+.buddy{position:absolute;left:0;top:0;height:100%;overflow:visible}
+.sun{fill:#ff6a3d}
+.bod{fill:#fff}
+.ring{fill:none;stroke:#ff94bb;stroke-width:44}
+.stripe{stroke:#a30040;stroke-dasharray:34 62}
+.cup{fill:#a5f0cf;stroke:#04352a;stroke-width:.6;stroke-linejoin:round}
+.eyes{fill:var(--navy);transition:transform .3s}
+.smile{fill:none;stroke:var(--navy);stroke-width:.75;stroke-linecap:round}
+.shades{fill:var(--navy);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.glint{fill:none;stroke:#fff;stroke-width:.5;stroke-linecap:round}
+.looking .shades{transform:translateY(-4.6px)}
+.looking .eyes{transform:translate(.7px,.4px)}
+.bob{transform-origin:200px 262px}
+#nudge{position:absolute;left:4%;top:22%;width:46%;height:60%;border:0;background:none;border-radius:24px;cursor:grab}
+.bubble{position:absolute;left:min(calc(var(--f)*.94),62%);top:16%;max-width:min(230px,38%);padding:13px 18px;border-radius:20px 20px 20px 4px;background:#fff;color:var(--navy);font:800 18px/1.25 var(--display);transform-origin:0 100%}
+.boat{position:absolute;right:0;top:calc(var(--line) - 80px);width:92px;opacity:0;fill:#fff}
+.boat .fold{fill:#c9d3ff}
+.note{grid-area:note;position:relative;z-index:2;align-self:center;justify-self:end;width:100%;max-width:640px;margin-bottom:64px;background:#fff;color:var(--navy);--ink:#0d1640;--ground:#fff;border-radius:28px;padding:clamp(22px,2.6vw,36px)}
+.note fieldset{margin:0;gap:8px}
+.note legend,.note>label{font:800 23px/1.2 var(--display)}
+.note .pick span{padding:10px 15px;font-size:16px}
+.note>label{display:block;margin:26px 0 12px}
+.note textarea{display:block;width:100%;min-height:150px;font:inherit;font-size:18px;color:inherit;padding:16px;border:2px solid var(--navy);border-radius:14px;resize:vertical}
+.note textarea::placeholder{color:#5b6488}
+.off{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.off .primary{--ink:#2348ef}
+#copy{min-height:52px;padding:10px 20px;border:2px solid var(--navy);border-radius:14px;background:none;font-weight:600}
+#copy:hover{background:var(--navy);color:#fff}
+#sent{margin-top:16px;font-size:16px;line-height:1.45;min-height:2.9em}
+.deepsea{background:var(--navy);color:#fff}
+.deepsea .document a:not(.primary){color:#ffb41f}
+@media(prefers-reduced-motion:no-preference){
+ .bob{animation:bob 5s ease-in-out infinite alternate}
+ .near .wave{animation:drift 9s linear infinite}
+}
+@keyframes bob{from{transform:translateY(-5px) rotate(-1.6deg)}to{transform:translateY(6px) rotate(1.6deg)}}
+@keyframes drift{to{transform:translateX(-400px)}}
+@media(max-width:900px){
+ .shore{--f:clamp(230px,66vw,340px);grid-template:"hello" auto "float" auto "note" auto/minmax(0,1fr);padding-top:98px}
+ .sea,.near{grid-row:2/4}
+ .wave.deep{grid-row:4}
+ .note{justify-self:stretch;max-width:none;margin-top:26px}
+ .note{margin-top:52px}
+ .bubble{top:4%;left:58%;max-width:42%;font-size:16px;padding:11px 14px}
+}
 
 @media(max-width:1000px){
  .wide{display:none}

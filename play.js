@@ -29,16 +29,55 @@
     update();
   }
 
-  // Contact: carry the brief into the email.
+  // Contact: write the message, carry it into the visitor's own email app.
   const brief = one('#brief');
   if (brief) {
+    const moods = {
+      hi: ['Hello!', '', 'Hey! Take your time.', 'Hi! I was wondering…'],
+      idea: ['An idea', 'I have an idea: ', 'Ooh, an idea! Rough ones count too.', 'A booking site for my studio, with payments'],
+      question: ['A quick question', 'Quick question: ', 'Ask away. There are no silly ones.', 'Can you…?'],
+      broken: ['Something broke', 'Tool:\nBrowser and device:\nWhat happened: ', 'Oh no! Thanks for telling us.', 'What happened?'],
+    };
     const text = new URLSearchParams(location.hash.slice(1)).get('brief');
-    const mail = one('.document .email');
-    if (text) brief.value = text.slice(0, 600);
-    const address = mail.getAttribute('href');
-    const send = one('#send');
-    const update = () => { send.href = `${address}?subject=${encodeURIComponent('A project for Timefusionsidk')}&body=${encodeURIComponent(brief.value)}`; };
-    brief.addEventListener('input', update);
+    const address = one('.document .email').getAttribute('href');
+    const note = one('#note'), send = one('#send'), sent = one('#sent'), copy = one('#copy');
+    const bubble = one('#bubble'), floaty = one('.floaty');
+    const mood = () => moods[note.elements.mood.value];
+    const untouched = () => !brief.value.trim() || Object.values(moods).some(m => m[1] === brief.value);
+    function speak(line) {
+      if (bubble.textContent === line) return;
+      bubble.textContent = line;
+      if (!calm.matches) bubble.animate([{ scale: .85 }, { scale: 1.04, offset: .6 }, { scale: 1 }], { duration: 260, easing: 'ease-out' });
+    }
+    function update() {
+      const words = brief.value.trim();
+      send.href = `${address}?subject=${encodeURIComponent(mood()[0])}&body=${encodeURIComponent(words || 'Hi! Just wanted to say hello.')}`;
+      floaty.classList.toggle('looking', document.activeElement === brief || !untouched());
+      speak(untouched() ? mood()[2] : words.length < 90 ? 'We’re all ears. Well, all t.' : 'Oh, this is getting good!');
+    }
+    note.addEventListener('change', e => {
+      if (e.target.name !== 'mood') return;
+      if (untouched()) brief.value = mood()[1];
+      brief.placeholder = mood()[3];
+      update();
+    });
+    for (const e of ['input', 'focus', 'blur']) brief.addEventListener(e, update);
+    send.addEventListener('click', () => {
+      sent.textContent = 'Your email app should be open now. Press send there and you’ve made our day. If nothing opened, copy our address instead.';
+      speak('Yay, a message! Thank you.');
+      if (!calm.matches) one('.boat').animate([{ translate: '0', opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .85 }, { translate: `${-floaty.offsetWidth * .62}px`, opacity: 0 }], { duration: 3600, easing: 'ease-in-out' });
+    });
+    copy.addEventListener('click', async () => {
+      const plain = address.replace('mailto:', '');
+      try { await navigator.clipboard.writeText(plain); sent.textContent = 'Copied. Paste it into any email and write whatever you like.'; }
+      catch { sent.textContent = `Here it is: ${plain}`; }
+    });
+    let pushes = 0;
+    one('#nudge').addEventListener('click', () => {
+      speak(['Wheee!', 'Again! Again!', 'Okay, now I’m dizzy.'][pushes++ % 3]);
+      if (!calm.matches) one('.bob').animate([{ transform: 'none' }, { transform: 'translate(-26px,4px) rotate(-9deg)' }, { transform: 'translate(20px,-6px) rotate(8deg)' }, { transform: 'translate(-8px,2px) rotate(-3deg)' }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' });
+    });
+    if (text) { note.elements.mood.value = 'idea'; brief.value = text.slice(0, 600); }
     update();
   }
 
