@@ -1,6 +1,6 @@
-# Timefusions
+# Timefusionsidk
 
-Static homepage and tool directory for https://timefusionsidk.com. No runtime dependencies, database or account system.
+Static company website for https://timefusionsidk.com. No runtime dependencies, database or account system.
 
 ## Build and verify
 
@@ -18,14 +18,16 @@ The directory loads GA4 `G-F653VYXS68` only after visitors accept optional analy
 
 ## Where things live
 
-- `layout.mjs`: tool names and text, home page, header and footer
-- `build.mjs`: the other pages' text, and the build itself
+- `pages.mjs`: text and markup for home, services, products, lab, tools and about
+- `build.mjs`: titles and descriptions, contact, policies and 404, and the build itself
+- `layout.mjs`: header, footer and page frame
 - `mark.mjs`: the logo drawings, one treatment per tool
-- `stage.js`: the interactive logo on the home page
-- `style.css`: styles, including each tool's colours at the top
+- `story.js`: the 3D logo on the home page, drawn on a 2D canvas
+- `stage.js`: the interactive logo on the tools page
+- `play.js`: the project builder, toy till, lab experiments and contact brief
+- `style.css`: shared styles, with each part's colours at the top; `company.css`: the company pages
 - `analytics.js`: cookie preference behavior
 - `og.png`: the link preview image
 - `fonts/`: self-hosted Anybody and Instrument Sans (SIL Open Font License)
 
-To add a tool, add it to `tools`, `controls` in `layout.mjs`, `minis` and `scenes` in `mark.mjs`, a scene in `stage.js` and a colour set in `style.css`.
- VectorMint currently links to its Vercel production URL; switch the link to a Timefusions subdomain when that domain is connected.
+To add a tool, add it to `tools` and `controls` in `pages.mjs`, `minis` and `scenes` in `mark.mjs`, a scene in `stage.js` and a colour set in `style.css`.

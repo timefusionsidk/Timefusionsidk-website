@@ -1,9 +1,32 @@
-import {readFileSync,existsSync} from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-const pages=['index','about','contact','privacy','terms','404'];
-for(const name of pages){const html=readFileSync(`dist/${name}.html`,'utf8');assert.equal((html.match(/<h1>/g)||[]).length,1);assert.match(html,/<title>.+Timefusions<\/title>/);assert.match(html,/rel="canonical"/);for(const m of html.matchAll(/(?:href|src)="(\/[^"#]*)/g)){const p=m[1];if(p==='/')continue;assert(existsSync('dist'+p)||existsSync('dist'+p+'.html'),`Missing internal target ${p}`)}}
-const home=readFileSync('dist/index.html','utf8');for(const app of ['audiolift','clipturn','clearcut','tempo','bodymetric'])assert(home.includes(`https://${app}.timefusionsidk.com`));assert(home.includes('https://vectormint-wheat.vercel.app'));assert(home.includes('VectorMint'));
-assert(!home.includes('G-WRK3R3D5NE'));assert(!home.includes('googletagmanager.com'));assert(readFileSync('dist/analytics.js','utf8').includes('G-F653VYXS68'));
-for(const id of ['audiolift','clipturn','clearcut','tempo','bodymetric','vectormint'])for(const part of ['tab','panel','scene'])assert(home.includes(`id="${part}-${id}"`),`Missing ${part} for ${id}`);
-const xml=readFileSync('dist/sitemap.xml','utf8');assert.equal((xml.match(/<url>/g)||[]).length,5);assert(!xml.includes('/404'));assert(readFileSync('dist/robots.txt','utf8').includes('https://timefusionsidk.com/sitemap.xml'));
-console.log('PASS: all six pages, internal links, five tool destinations, metadata, consent-gated tag and sitemap checks.');
+
+const pages = ['index', 'services', 'products', 'lab', 'tools', 'about', 'contact', 'privacy', 'terms', '404'];
+const read = name => readFileSync(`dist/${name}`, 'utf8');
+const html = Object.fromEntries(pages.map(name => [name, read(`${name}.html`)]));
+
+for (const [name, page] of Object.entries(html)) {
+  assert.equal((page.match(/<h1>/g) || []).length, 1, `${name} needs one h1`);
+  assert.match(page, /<title>.+Timefusionsidk<\/title>/);
+  assert.match(page, /rel="canonical"/);
+  for (const [, target, anchor] of page.matchAll(/(?:href|src)="(\/[^"#]*)(?:#([^"]+))?/g)) {
+    const file = target === '/' ? 'dist/index.html' : 'dist' + target;
+    assert(existsSync(file) || existsSync(`${file}.html`), `Missing internal target ${target} on ${name}`);
+    if (anchor) assert(html[target === '/' ? 'index' : target.slice(1)].includes(`id="${anchor}"`), `Missing anchor ${target}#${anchor} on ${name}`);
+  }
+}
+
+for (const part of ['services', 'products', 'electronics', 'robotics', 'research', 'tools']) assert(html.index.includes(`id="${part}"`), `Missing home chapter ${part}`);
+for (const site of ['https://billorix.com', 'https://alivecap.timefusionsidk.com']) assert(html.products.includes(site));
+for (const app of ['audiolift', 'clipturn', 'clearcut', 'tempo', 'bodymetric']) assert(html.tools.includes(`https://${app}.timefusionsidk.com`));
+assert(html.tools.includes('https://vectormint-wheat.vercel.app'));
+for (const id of ['audiolift', 'clipturn', 'clearcut', 'tempo', 'bodymetric', 'vectormint']) for (const part of ['tab', 'panel', 'scene']) assert(html.tools.includes(`id="${part}-${id}"`), `Missing ${part} for ${id}`);
+
+assert(!html.index.includes('G-WRK3R3D5NE'));
+assert(!html.index.includes('googletagmanager.com'));
+assert(read('analytics.js').includes('G-F653VYXS68'));
+const xml = read('sitemap.xml');
+assert.equal((xml.match(/<url>/g) || []).length, pages.length - 1);
+assert(!xml.includes('/404'));
+assert(read('robots.txt').includes('https://timefusionsidk.com/sitemap.xml'));
+console.log('PASS: all ten pages, internal links and anchors, product and tool destinations, metadata, consent-gated tag and sitemap checks.');
