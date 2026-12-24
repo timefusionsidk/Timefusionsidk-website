@@ -26,6 +26,7 @@ The directory loads GA4 `G-F653VYXS68` only after visitors accept optional analy
 - `stage.js`: the interactive logo on the tools page
 - `play.js`: the project builder, toy till, lab experiments and contact brief
 - `style.css`: shared styles, with each part's colours at the top; `company.css`: the company pages
+- `sfx.js`: sound effects, synthesised in the browser, and the mute button
 - `analytics.js`: cookie preference behavior
 - `og.png`: the link preview image
 - `fonts/`: self-hosted Anybody and Instrument Sans (SIL Open Font License)

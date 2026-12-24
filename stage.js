@@ -71,7 +71,7 @@
       if (audio) audio.resume();
     }
     function note(i) {
-      if (!audio) return;
+      if (!audio || document.documentElement.classList.contains('quiet')) return;
       const t = audio.currentTime, osc = audio.createOscillator(), gain = audio.createGain();
       osc.type = 'triangle';
       osc.frequency.value = 196 * 2 ** ((scale[i % 5] + 12 * Math.floor(i / 5)) / 12);

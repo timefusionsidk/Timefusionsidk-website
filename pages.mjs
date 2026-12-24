@@ -1,5 +1,5 @@
 // The company pages. build.mjs adds contact, the policies and the 404 page.
-import { T, mini, scenes } from './mark.mjs';
+import { T, mini, scenes, bars } from './mark.mjs';
 
 const go = (href, text) => `<a class="primary" href="${href}">${text}</a>`;
 const band = (part, title, lead, art = '') => `<div class="band" data-part="${part}"><div><h1>${title}</h1><p class="lead">${lead}</p></div>${art}</div>`;
@@ -47,10 +47,10 @@ const chapters = [
   ['tools', 'Free tools', 'Six small browser tools for everyday jobs, from cutting out a background to pulling the audio from a video. No account needed.', '/tools', 'Use a tool'],
 ];
 const short = { services: 'Software', products: 'Our products', electronics: 'Electronics', robotics: 'Robotics', research: 'Research', tools: 'Free tools' };
-const story = `<div class="story" data-part="hero"><div class="sticky"><canvas aria-hidden="true"></canvas><nav class="labels" aria-label="What we do">${chapters.map(([id]) => `<a href="#${id}">${short[id]}</a>`).join('')}</nav></div>`
+const story = `<div class="story" data-part="hero"><div class="sticky"><canvas aria-hidden="true"></canvas><svg class="piano" viewBox="13 10 24 37" aria-hidden="true"><rect x="13" y="10" width="24" height="37"/>${bars()}</svg><nav class="labels" aria-label="What we do">${chapters.map(([id]) => `<a href="#${id}">${short[id]}</a>`).join('')}</nav></div>`
   + `<section class="chapter opening" data-part="hero"><div><h1>Take us apart.</h1><p>Timefusionsidk is a technology company. We build software for other people, make products of our own, and work on electronics, robotics and research.</p><p class="cue">Scroll down through the layers, or drag to spin.</p></div></section>`
   + chapters.map(([id, title, text, href, cta]) => `<section class="chapter" id="${id}" data-part="${id}"><div><h2>${title}</h2><p>${text}</p>${go(href, cta)}</div></section>`).join('')
-  + `<section class="chapter closing" data-part="hero"><div><h2>And back together.</h2><p>Different crafts, one team. That’s the fusion in the name. Tell us what you want to make.</p>${go('/contact', 'Start a project')}</div></section></div>`;
+  + `<section class="chapter closing" data-part="hero"><div><h2>And back together.</h2><p>Different crafts, one team. That’s the fusion in the name. Tell us what you want to make.</p><p class="cue">The logo is a piano now. Drag across it, or <button type="button" id="tune">hear it play</button>.</p>${go('/contact', 'Start a project')}</div></section></div>`;
 
 /* ---------- Services ---------- */
 
