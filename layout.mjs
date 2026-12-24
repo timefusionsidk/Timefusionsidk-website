@@ -9,7 +9,7 @@ const header = (path, look, kind = 'part') => `<header data-${kind}="${look}">${
 
 export const footer = `<footer>${brand}<p>Software, products, electronics, robotics and research.</p><nav aria-label="Footer">${links()}<a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button type="button" id="privacy-choice">Cookie preferences</button></nav><small>© ${new Date().getFullYear()} Timefusionsidk</small></footer>`;
 
-export const scripts = path => (company[path]?.scripts || (path === 'contact' ? ['play.js'] : [])).map(s => `<script src="/${s}" defer></script>`).join('');
+export const scripts = path => [...(company[path]?.scripts || (path === 'contact' ? ['play.js'] : [])), 'sfx.js'].map(s => `<script src="/${s}" defer></script>`).join('');
 
 // Colour and logo treatment for the heading of the plain pages.
 const looks = { contact: 'tempo', privacy: 'clearcut', terms: 'bodymetric', 404: 'clipturn' };

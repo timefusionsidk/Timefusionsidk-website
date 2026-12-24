@@ -240,3 +240,11 @@ dd{margin:0;font-size:18px;max-width:28em}
  [data-kind=saas] .screen{grid-template-columns:52px 1.5fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+
+/* Sound button */
+.sound{position:fixed;z-index:6;right:16px;bottom:calc(16px + var(--consent,0px));width:48px;height:48px;padding:12px;border:2px solid #fff;border-radius:50%;background:#0d1640;color:#fff}
+.sound svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sound .horn{fill:currentColor}
+.sound .off,.quiet .sound .on{display:none}
+.quiet .sound .off{display:inline}
+header .sound{position:static;flex:none;margin-left:auto;width:44px;height:44px;padding:10px;border-color:var(--ink);background:none;color:var(--ink)}
