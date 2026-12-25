@@ -32,6 +32,12 @@ const minis = {
   tempo: p => `<defs><clipPath id="${p}lvl"><path d="M0 25h48v23h-48z"/></clipPath></defs><path d="${T}" opacity=".28"/><path d="${T}" clip-path="url(#${p}lvl)"/>`,
   bodymetric: () => `<path d="${T}" transform="translate(2 -1.5)"/><path class="line" d="M10 8.5v33M8 8.5h4M8 41.5h4M15 46h24M15 44v4M39 44v4"/>`,
   vectormint: () => `<path class="line" d="${T}"/>${nodes.map(([x, y]) => `<rect x="${x - 1.5}" y="${y - 1.5}" width="3" height="3"/>`).join('')}`,
+  pdf: () => `<path class="line a" d="${T}" transform="rotate(-13 25 40)"/><path class="line b" d="${T}" transform="rotate(12 25 40)"/><path d="${T}"/>`,
+  pixelpress: () => `<path class="squash" d="${T}" transform="translate(0 9.5) scale(1 .64)"/><path class="a" d="M9 9h32v4H9z"/><path class="b" d="M9 43h32v4H9z"/>`,
+  qr: p => `<defs><clipPath id="${p}t"><path d="${T}"/></clipPath></defs><g clip-path="url(#${p}t)">${Array.from({ length: 108 }, (_, i) => [13 + (i % 9) * 2.7, 10 + Math.floor(i / 9) * 3.1, i]).filter(([, , i]) => (i * 7) % 11).map(([x, y]) => `<rect x="${r(x)}" y="${r(y)}" width="2.3" height="2.7"/>`).join('')}</g><path class="line a" d="${corners(9, 7.5, 32, 40, 7)}"/>`,
+  text: p => `<defs><clipPath id="${p}t"><path d="${T}"/></clipPath></defs><g clip-path="url(#${p}t)">${Array.from({ length: 11 }, (_, i) => `<rect class="${i % 2 ? 'a' : 'b'}" x="${13 + (i % 3)}" y="${r(10.4 + i * 3.1)}" width="${25 - (i % 4) * 2}" height="2"/>`).join('')}</g>`,
+  unitslide: () => `<path d="${T}" transform="translate(3 -2)"/><path class="line" d="M10 8v38h31${Array.from({ length: 9 }, (_, i) => `M10 ${10 + i * 4}h${i % 2 ? 2 : 4}`).join('')}${Array.from({ length: 7 }, (_, i) => `M${14 + i * 4} 46v-${i % 2 ? 4 : 2}`).join('')}"/>`,
+  latchkey: () => `<g class="a"><path d="${T}" transform="translate(-3 -3) scale(.82) translate(4 3)"/><path d="M21 37h6v11h-6zM26 39h6v3h-6zM26 44.5h4v3h-4z"/></g>`,
 };
 let serial = 0;
 export const mini = id => `<svg class="mini" viewBox="6 5 38 44" aria-hidden="true">${minis[id]('m' + serial++)}</svg>`;
