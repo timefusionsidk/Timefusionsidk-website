@@ -197,3 +197,11 @@ body:has(.consent:not([hidden])){--bar:68px;--consent:68px}
  footer nav{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* The six newer tools */
+[data-tool=pdf]{--ground:#ff4b33;--ink:#2d0403;--mark:#2d0403}
+[data-tool=pixelpress]{--ground:#ff7a24;--ink:#2b0f00;--mark:#2b0f00}
+[data-tool=qr]{--ground:#ffe838;--ink:#211a00;--mark:#211a00}
+[data-tool=text]{--ground:#6fd64f;--ink:#062a00;--mark:#062a00}
+[data-tool=unitslide]{--ground:#8fccff;--ink:#06224a;--mark:#2348ef}
+[data-tool=latchkey]{--ground:#6a12b8;--ink:#fff;--mark:#ffb41f}
