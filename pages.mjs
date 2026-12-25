@@ -52,6 +52,9 @@ const story = `<div class="story" data-part="hero"><div class="sticky"><canvas a
   + chapters.map(([id, title, text, href, cta]) => `<section class="chapter" id="${id}" data-part="${id}"><div><h2>${title}</h2><p>${text}</p>${go(href, cta)}</div></section>`).join('')
   + `<section class="chapter closing" data-part="hero"><div><h2>And back together.</h2><p>Different crafts, one team. That’s the fusion in the name. Tell us what you want to make.</p><p class="cue">The logo is a piano now. Drag across it, or <button type="button" id="tune">hear it play</button>.</p>${go('/contact', 'Start a project')}</div></section></div>`;
 
+// The brand film, after the story. film.js grows it to fill the screen as you scroll.
+const film = `<section class="cinema" aria-labelledby="cinema-title"><div class="screening"><div class="marquee"><h2 id="cinema-title">Creative animations</h2><p>The Drawn Bird, a short film made with code.</p><p class="hint">Keep scrolling and we’ll plug it in.</p></div><div class="reel"><video id="film" src="/film/the-drawn-bird.mp4" poster="/film/poster.jpg" preload="none" playsinline controls></video><button type="button" id="watch" hidden><span>Play the film</span></button></div><button type="button" id="leave" hidden>Not now</button></div></section>`;
+
 /* ---------- Services ---------- */
 
 const kinds = [['website', 'a website', 'Website'], ['saas', 'a SaaS app', 'SaaS app'], ['software', 'custom software', 'Custom software']];
@@ -97,7 +100,7 @@ const about = band('electronics', 'Time, fused.', 'Timefusionsidk brings softwar
   + `<div class="document"><h2>What we are</h2><p>We’re a technology company that makes things. Some of them are for other people: websites, SaaS apps and custom software. Some are ours: products like Billorix, which come from here and are run from here.</p><h2>Why so many things?</h2><p>Because they need each other. A good device needs good software. A good robot needs both. Research tells us which ideas are worth building, and building tells us which questions are worth asking.</p><h2>Why free tools?</h2><p>Some problems are small. If one takes us a short while to solve and saves you an afternoon, we’d rather put it online for everyone. Our six tools need no account, and the media tools work on your own device.</p><h2>Work with us</h2><p>If you have something in mind, however unfinished, we’d like to hear about it.</p>${go('/contact', 'Start a project')}</div>`;
 
 export const company = {
-  '': { look: 'hero', scripts: ['story.js'], body: story },
+  '': { look: 'hero', scripts: ['story.js', 'film.js'], body: story + film },
   services: { look: 'services', scripts: ['play.js'], body: services },
   products: { look: 'products', scripts: ['play.js'], body: products },
   lab: { look: 'research', scripts: ['play.js'], body: lab },

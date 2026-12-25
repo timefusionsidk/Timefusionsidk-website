@@ -77,6 +77,23 @@
     chime: () => [5, 7, 8, 10].forEach((n, i) => tone(step(n), { at: i * .05, dur: 1.4, vol: .09 })),
     sparkle: x => { if (every('sparkle', 70)) tone(step(8 + Math.round(x * 9)), { dur: .09, vol: .05 }); },
     ratchet: () => noise({ dur: .02, vol: .12, freq: 2400, q: 8 }),
+    hover: n => { if (every('hover', 55)) tone(step(8 + n % 8), { dur: .06, vol: .035, type: 'triangle' }); },
+    // The t on the contact page talks in little blips, one for each few letters.
+    babble: text => { const n = Math.min(14, Math.ceil(text.length / 3)); for (let i = 0; i < n; i++) { const f = 330 + (text.charCodeAt(i * 3) * 37) % 260; tone(f, { to: f * 1.18, at: i * .062, dur: .07, vol: .07, type: 'square' }); } },
+    drawer: open => { noise({ dur: .16, vol: .1, freq: open ? 500 : 2000, to: open ? 2200 : 500 }); tone(open ? 330 : 494, { to: open ? 494 : 330, dur: .14, vol: .12 }); },
+    // The film: a wire whips in, clicks home on its own note, and the sign powers up.
+    whip: i => noise({ dur: .3, vol: .13, freq: 700 + i * 90, to: 3600, q: 3, attack: .12 }),
+    plug: i => { noise({ dur: .035, vol: .2, freq: 2600, q: 2 }); tone(90, { to: 55, dur: .09, vol: .22 }); tone(step(i), { at: .02, dur: .45, vol: .13, type: 'triangle' }); },
+    unplug: i => { noise({ dur: .03, vol: .13, freq: 1500, q: 2 }); tone(step(i), { to: step(i) * .6, dur: .13, vol: .08, type: 'triangle' }); },
+    power: () => {
+      for (const at of [0, .08, .17, .24, .31]) noise({ at, dur: .04, vol: .16, freq: 4200 + at * 3000, q: 2 });
+      tone(55, { dur: 1.6, vol: .16, type: 'sawtooth', attack: .3 }); tone(110, { to: 220, dur: .7, vol: .1, attack: .3 });
+      [0, 2, 4, 5, 9].forEach((n, i) => tone(step(n + 5), { at: .35 + i * .035, dur: 1.5, vol: .08, type: 'triangle' }));
+    },
+    dim: () => { tone(220, { to: 48, dur: .5, vol: .16, type: 'sawtooth' }); noise({ dur: .3, vol: .08, freq: 2400, to: 300 }); },
+    spark: () => { if (every('spark', 160)) for (let i = 0; i < 4; i++) noise({ at: i * .03, dur: .02, vol: .14, freq: 3500 + Math.random() * 3000, q: 4 }); },
+    // Wires yanked out, then a projector running up to speed.
+    reel: () => { noise({ dur: .45, vol: .2, freq: 3800, to: 260 }); let at = .15; for (let i = 0; i < 16; i++) { noise({ at, dur: .022, vol: .11, freq: 1700, q: 5 }); at += .11 - i * .0052; } },
     // One note for each layer of the home page logo, with a puff of air as it moves.
     layer: n => { noise({ dur: .28, vol: .07, freq: 400, to: 2200, attack: .1 }); tone(step(n + 4), { dur: .55, vol: .15, type: 'triangle' }); tone(step(n + 9), { dur: .3, vol: .04, at: .03 }); },
     together: () => { noise({ dur: .4, vol: .09, freq: 2500, to: 300, attack: .2 }); [0, 2, 3, 5, 8].forEach(n => tone(step(n), { at: .2, dur: 1.3, vol: .09, type: 'triangle' })); },
@@ -119,7 +136,8 @@
     else if (el.id === 'copy') play('ding');
     else if (el.id === 'nudge') play('splash');
     else if (el.id === 'scatter') play('shuffle');
-    else if (el.id !== 'play' && el.id !== 'tune') play('tap');
+    else if (el.matches('summary')) play('drawer', !el.parentElement.open);
+    else if (!['play', 'tune', 'watch', 'leave'].includes(el.id)) play('tap');
   });
   addEventListener('change', e => {
     const el = e.target;
@@ -129,6 +147,16 @@
   addEventListener('input', e => {
     if (e.target.type === 'range') { if (every('range', 60)) play('pop', 3 + Math.round((e.target.value - e.target.min) / ((e.target.max || 100) - e.target.min) * 10)); }
     else if (e.target.matches('textarea, input[type=text], input:not([type])')) play('key');
+  });
+
+  // Passing over anything pressable gives a quiet note, higher as you move along a row.
+  addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || e.buttons) return;
+    const el = e.target.closest?.('a, button, summary, .pick');
+    if (!el || el.contains(e.relatedTarget)) return;
+    if (el.id === 'watch') { if (one('.cinema.lit')) play('spark'); return; }
+    const row = el.closest('li') || el;
+    play('hover', [...row.parentElement.children].indexOf(row));
   });
 
   // Watch what the page says happened.
@@ -142,6 +170,9 @@
     else if (said.startsWith('Built')) { play('clunk'); play('win'); }
     else if (said) play('miss');
   });
+
+  const bubble = one('#bubble');
+  watch(bubble, () => play('babble', bubble.textContent));
 
   const inStep = one('#step');
   let together = false;
