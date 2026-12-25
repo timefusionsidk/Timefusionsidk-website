@@ -19,7 +19,7 @@ for (const [name, page] of Object.entries(html)) {
 for (const part of ['services', 'products', 'electronics', 'robotics', 'research', 'tools']) assert(html.index.includes(`id="${part}"`), `Missing home chapter ${part}`);
 for (const site of ['https://billorix.com', 'https://alivecap.timefusionsidk.com']) assert(html.products.includes(site));
 for (const app of ['audiolift', 'clipturn', 'clearcut', 'tempo', 'bodymetric']) assert(html.tools.includes(`https://${app}.timefusionsidk.com`));
-assert(html.tools.includes('https://vectormint-wheat.vercel.app'));
+assert(html.tools.includes('https://vectormint.timefusionsidk.com'));
 for (const id of ['audiolift', 'clipturn', 'clearcut', 'tempo', 'bodymetric', 'vectormint']) for (const part of ['tab', 'panel', 'scene']) assert(html.tools.includes(`id="${part}-${id}"`), `Missing ${part} for ${id}`);
 
 assert(!html.index.includes('G-WRK3R3D5NE'));

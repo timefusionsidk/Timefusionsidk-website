@@ -9,14 +9,14 @@ const mark = (cls = '') => `<svg class="mini ${cls}" viewBox="6 5 38 44" aria-hi
 
 // have / get: what someone brings to the tool, and what they leave with.
 const tools = [
-  { id: 'audiolift', name: 'AudioLift', job: 'Audio from video', desc: 'Turn a video into an audio file. Choose formats including MP3, WAV and M4A, then save the result.', have: 'A video', get: 'Its audio, as an MP3, WAV or M4A' },
+  { id: 'audiolift', name: 'AudioLift', job: 'Audio from video', desc: 'Pull the sound out of a video. Trim it, then save it as MP3, M4A, OGG, FLAC or WAV.', have: 'A video', get: 'Its audio, as an MP3, M4A, OGG, FLAC or WAV' },
   { id: 'clipturn', name: 'ClipTurn', job: 'Quick video edits', desc: 'Trim, reverse, rotate and crop your video with simple controls, right in your browser.', have: 'A clip that isn’t quite right', get: 'The same clip, trimmed, reversed, rotated or cropped' },
-  { id: 'clearcut', name: 'ClearCut', job: 'Background removal', desc: 'Remove an image background and download a transparent PNG for your next design.', have: 'A photo with a busy background', get: 'Just the subject, as a transparent PNG' },
-  { id: 'tempo', name: 'Tempo', job: 'Timer and stopwatch', desc: 'Set a countdown for your next task or measure elapsed time with a stopwatch.', have: 'A task to get through', get: 'A countdown or stopwatch to do it by' },
-  { id: 'bodymetric', name: 'BodyMetric', job: 'BMI, explained', desc: 'Calculate BMI from height and weight, with explanations and the limitations of the result.', have: 'Your height and weight', get: 'Your BMI, and what it can’t tell you' },
-  { id: 'vectormint', name: 'VectorMint', job: 'Image to SVG', desc: 'Convert images into downloadable SVG artwork with adjustable colours and detail, directly in your browser.', have: 'A flat image', get: 'SVG artwork you can edit' },
+  { id: 'clearcut', name: 'ClearCut', job: 'Background removal', desc: 'Cut a photo’s background away, then keep it clear or slide new paper in underneath.', have: 'A photo with a busy background', get: 'Just the subject, as a transparent PNG' },
+  { id: 'tempo', name: 'Tempo', job: 'Timer and stopwatch', desc: 'A countdown and stopwatch where the logo is a sand timer.', have: 'A task to get through', get: 'A countdown or stopwatch to do it by' },
+  { id: 'bodymetric', name: 'BodyMetric', job: 'BMI, explained', desc: 'See your BMI laid out on a square mat, with what the number can and can’t tell you.', have: 'Your height and weight', get: 'Your BMI, and what it can’t tell you' },
+  { id: 'vectormint', name: 'VectorMint', job: 'Image to SVG', desc: 'Unzip your pixels into clean SVG shapes that stay sharp at any size, right in your browser.', have: 'A flat image', get: 'SVG artwork you can edit' },
 ];
-const link = id => id === 'vectormint' ? 'https://vectormint-wheat.vercel.app' : `https://${id}.timefusionsidk.com`;
+const link = id => `https://${id}.timefusionsidk.com`;
 
 // Controls beside the stage. Each repeats what dragging the logo does, for keyboards and screen readers.
 const range = (id, label, min, max, value) => `<label class="range"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" value="${value}"></label>`;
