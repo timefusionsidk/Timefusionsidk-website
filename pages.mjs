@@ -1,5 +1,6 @@
 // The company pages. build.mjs adds contact, the policies and the 404 page.
 import { T, mini, scenes, bars } from './mark.mjs';
+import { samples, peek } from './samples.mjs';
 
 const go = (href, text) => `<a class="primary" href="${href}">${text}</a>`;
 const band = (part, title, lead, art = '') => `<div class="band" data-part="${part}"><div><h1>${title}</h1><p class="lead">${lead}</p></div>${art}</div>`;
@@ -58,7 +59,7 @@ const chapters = [
 ];
 const short = { services: 'Software', products: 'Our products', electronics: 'Electronics', robotics: 'Robotics', research: 'Research', tools: 'Free tools' };
 const story = `<div class="story" data-part="hero"><div class="sticky"><canvas aria-hidden="true"></canvas><svg class="piano" viewBox="13 10 24 37" aria-hidden="true"><rect x="13" y="10" width="24" height="37"/>${bars()}</svg><nav class="labels" aria-label="What we do">${chapters.map(([id]) => `<a href="#${id}">${short[id]}</a>`).join('')}</nav></div>`
-  + `<section class="chapter opening" data-part="hero"><div><h1>Take us apart.</h1><p>Timefusionsidk is a technology company. We build software for other people, make products of our own, and work on electronics, robotics and research.</p><p class="cue">Scroll down through the layers, or drag to spin.</p></div></section>`
+  + `<section class="chapter opening" data-part="hero"><div><h1>Take us apart.</h1><p>Timefusionsidk is a technology company. We build software for other people, make products of our own, and work on electronics, robotics and research.</p><p class="cue">Scroll down through the layers, or drag to spin.</p>${go('/samples', 'See websites we’ve made')}</div></section>`
   + chapters.map(([id, title, text, href, cta]) => `<section class="chapter" id="${id}" data-part="${id}"><div><h2>${title}</h2><p>${text}</p>${go(href, cta)}</div></section>`).join('')
   + `<section class="chapter closing" data-part="hero"><div><h2>And back together.</h2><p>Different crafts, one team. That’s the fusion in the name. Tell us what you want to make.</p><p class="cue">The logo is a piano now. Drag across it, or <button type="button" id="tune">hear it play</button>.</p>${go('/contact', 'Start a project')}</div></section></div>`;
 
@@ -74,6 +75,7 @@ const mock = `<div class="mock" data-kind="saas" aria-hidden="true"><div class="
 const services = band('services', 'You bring the idea. We build it.', 'Websites, SaaS apps and custom software, designed and built from first sketch to launch.')
   + `<section class="kit" data-part="services"><form id="kit"><h2>Put one together</h2><fieldset><legend>What is it?</legend>${kinds.map(([id, v, t]) => `<label class="pick"><input type="radio" name="kind" id="${id}" value="${v}"${id === 'saas' ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><fieldset><legend>What does it need?</legend>${parts.map(([v, t]) => `<label class="pick"><input type="checkbox" name="part" value="${v}"${on.includes(v) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><p class="brief-line" id="kit-say" role="status"></p><a class="primary" id="kit-go" href="/contact">Send us this brief</a></form>${mock}</section>`
   + `<section class="offers"><h2>What we take on</h2><dl><div data-part="services"><dt>Websites</dt><dd>Company sites, landing pages and shops that load quickly and look like nobody else’s.</dd></div><div data-part="research"><dt>SaaS apps</dt><dd>Accounts, payments, dashboards and everything behind them. We build our own, so we know where the hard parts are.</dd></div><div data-part="robotics"><dt>Custom software</dt><dd>The internal tool, the automation or the integration your team keeps wishing for.</dd></div><div data-part="products"><dt>Something stranger</dt><dd>A device that talks to an app, or a machine that needs a brain. If it’s digital, ask us.</dd></div></dl></section>`
+  + peek
   + `<section class="steps"><h2>How it goes</h2><ol><li><h3>Talk</h3><p>Tell us what you want and who it’s for. Rough is fine.</p></li><li><h3>Sketch</h3><p>We show you what it could look like before we build it.</p></li><li><h3>Build</h3><p>You see working versions along the way, not just the last one.</p></li><li><h3>Launch</h3><p>We put it live and stay reachable when you need a change.</p></li></ol></section>`;
 
 /* ---------- Products ---------- */
@@ -92,10 +94,11 @@ const shots = [
 ];
 const order = [0, 1, 3, 2, 4, 6, 1, 3, 5, 2, 6, 3, 4, 1, 2];
 const frames = order.map((k, i) => `<svg viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice" style="--n:${i};background:${shots[k][0]}">${shots[k][1]}</svg>`).join('');
+const also = title => `<section class="also" data-part="tools"><h2>${title}</h2><div class="tiles">${all.map(({ id, name }) => `<a href="${link(id)}" data-tool="${id}"><span class="tile">${mini(id)}</span>${name}</a>`).join('')}</div>${go('/tools', 'See what each one does')}</section>`;
 const products = band('products', 'We make things, then we run them.', 'Our own products, built and looked after by the same people who will build yours.')
   + `<section class="product" data-part="products"><div class="about-it"><h2>Billorix</h2><p class="what">Billing for stalls, cafés, canteens and small shops.</p><p>One simple place for the counter and everything behind it.</p><ul class="has"><li>Point of sale and billing</li><li>QR code menu and ordering</li><li>Stock</li><li>GST</li></ul>${go('https://billorix.com', 'Open Billorix')}</div><div class="demo">${till}<p class="note">A toy till with made-up prices. The real one is at Billorix.</p></div></section>`
   + `<section class="product flip" data-part="robotics"><div class="about-it"><h2>AliveCap</h2><p class="what">One event, every guest’s camera, one live gallery.</p><p>Guests scan a QR code and start shooting from their phone. There’s no account to make, and photos can be downloaded once the event ends.</p>${go('https://alivecap.timefusionsidk.com', 'Open AliveCap')}</div><div class="mosaic" aria-hidden="true">${frames}</div></section>`
-  + `<section class="also" data-part="tools"><h2>And twelve free tools</h2><div class="tiles">${all.map(({ id, name }) => `<a href="${link(id)}" data-tool="${id}"><span class="tile">${mini(id)}</span>${name}</a>`).join('')}</div>${go('/tools', 'See what each one does')}</section>`;
+  + also('And twelve free tools');
 
 /* ---------- Lab ---------- */
 
@@ -112,6 +115,7 @@ const about = band('electronics', 'Time, fused.', 'Timefusionsidk brings softwar
 export const company = {
   '': { look: 'hero', scripts: ['story.js', 'film.js'], body: story + film },
   services: { look: 'services', scripts: ['play.js'], body: services },
+  samples: { look: 'hero', scripts: ['samples.js'], body: samples(also('And twelve small ones')) },
   products: { look: 'products', scripts: ['play.js'], body: products },
   lab: { look: 'research', scripts: ['play.js'], body: lab },
   tools: { look: 'audiolift', scripts: ['stage.js'], body: stage + newest + directory + promise },

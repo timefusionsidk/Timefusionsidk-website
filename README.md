@@ -21,6 +21,7 @@ The directory loads GA4 `G-F653VYXS68` only after visitors accept optional analy
 - `pages.mjs`: text and markup for home, services, products, lab, tools and about
 - `build.mjs`: titles and descriptions, contact, policies and 404, and the build itself
 - `layout.mjs`: header, footer and page frame
+- `samples.mjs`, `samples.js`, `samples/`: the websites we show as samples, how they open, and their pictures
 - `mark.mjs`: the logo drawings, one treatment per tool
 - `story.js`: the 3D logo on the home page, drawn on a 2D canvas
 - `stage.js`: the interactive logo on the tools page

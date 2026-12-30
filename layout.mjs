@@ -3,7 +3,7 @@ import { T, mini } from './mark.mjs';
 import { company } from './pages.mjs';
 
 const brand = `<a href="/" class="brand" aria-label="Timefusionsidk home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13"/><path d="${T}"/></svg>timefusionsidk</a>`;
-const menu = [['services', 'Services'], ['products', 'Products'], ['lab', 'Lab'], ['tools', 'Free tools'], ['about', 'About']];
+const menu = [['services', 'Services'], ['samples', 'Samples'], ['products', 'Products'], ['lab', 'Lab'], ['tools', 'Free tools'], ['about', 'About']];
 const links = path => menu.map(([p, t]) => `<a href="/${p}"${p === path ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 const header = (path, look, kind = 'part') => `<header data-${kind}="${look}">${brand}<nav aria-label="Main" class="wide">${links(path)}<a class="ask" href="/contact">Start a project</a></nav><details class="narrow"><summary>Menu</summary><nav aria-label="Main">${links(path)}<a href="/contact">Start a project</a></nav></details></header>`;
 

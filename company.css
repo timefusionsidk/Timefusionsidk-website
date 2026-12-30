@@ -323,3 +323,93 @@ header .sound{position:static;flex:none;margin-left:auto;width:44px;height:44px;
 @keyframes flow{to{stroke-dashoffset:-90}}
 #leave{position:absolute;top:16px;right:16px;min-height:44px;padding:10px 20px;border-radius:12px;background:#fff;color:#0d1640}
 .home.watching header,.watching .sound{visibility:hidden}
+
+/* Samples: websites seen through slits. Every sample brings its own --ground and --ink. */
+.look{background:var(--ground);color:var(--ink);padding:108px var(--edge) 40px;transition:background-color .5s,color .4s}
+.look-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:clamp(18px,3vh,32px)}
+.look-top h1{font-size:clamp(56px,min(8vw,13vh),124px)}
+.look-top p{max-width:25em;font-size:19px;line-height:1.4}
+.slits{list-style:none;display:grid;gap:12px}
+.slits li{scroll-margin-top:12px}
+.slits h2{font:inherit}
+.slit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);width:100%;min-height:96px;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--ground);color:var(--ink);text-align:left;position:relative}
+.look .slit:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #0d1640}
+.cap{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px 16px}
+.cap strong{font:900 22px/1 var(--display);font-stretch:70%;letter-spacing:-.01em}
+.cap small{font-size:15px;line-height:1.2}
+.shots{position:relative;overflow:hidden;display:block}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--down)}
+.alive .shots img{opacity:0;transition:opacity .5s}
+.alive .shots img:first-child{opacity:1}
+.alive .shots img.front{opacity:1;z-index:1}
+.spine{display:none}
+.about{display:grid;gap:18px;padding:18px 0 22px}
+.about p{max-width:34em}
+.about .tells{font-size:20px;line-height:1.35;font-weight:600;margin-bottom:8px}
+.about em{font-style:normal;white-space:nowrap}
+.views{display:flex;gap:10px}
+.views button{padding:0;border:0;border-radius:10px;overflow:hidden;width:92px;aspect-ratio:8/5;background:none;flex:none}
+.views img{display:block;width:100%;height:100%}
+.views [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.views button:focus-visible{outline:3px dashed var(--ink);outline-offset:3px;border-radius:10px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.second{display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;border:2px solid var(--ink);border-radius:14px;font-weight:700;text-decoration:none}
+.second:hover{background:var(--ink);color:var(--ground)}
+@media(max-width:900px){
+ .look{padding-top:92px}
+ .look-top{display:block}
+ .look-top p{margin-top:14px;font-size:18px}
+ .look-top h1{font-size:clamp(56px,17vw,96px)}
+ .slits li.on .slit,.slits:not(.alive) .slit{grid-template-columns:minmax(0,1fr)}
+ .slits li.on .shots,.slits:not(.alive) .shots{aspect-ratio:8/5}
+ .slits li.on .slit{outline:2px solid var(--ink)}
+ .go>*{flex:1 1 auto;justify-content:center}
+}
+@media(min-width:901px){
+ /* Tall while they are all closed; opening one makes room for its details, so nothing below moves. */
+ .look{padding-bottom:20px}
+ .look .alive{--open:clamp(250px,min(100svh - var(--bar,0px) - 486px,37vw),560px);--h:calc(var(--open) + 160px);position:relative;display:flex;align-items:flex-start;gap:clamp(6px,.7vw,10px);height:calc(var(--open) + 250px)}
+ .look .picked{--h:var(--open)}
+ .alive li{scroll-margin-top:320px;flex:1 1 0;min-width:0;transition:flex .6s cubic-bezier(.3,0,.1,1)}
+ .alive.picked li{flex:1 1 0}
+ .alive.picked li.on{flex:0 0 calc(var(--h)*1.6)}
+ .alive .slit{display:flex;flex-direction:column;height:calc(var(--h) + 66px);transition:height .6s cubic-bezier(.3,0,.1,1)}
+ .alive .cap{height:66px;flex:none;width:100%;padding:0 14px;white-space:nowrap;transition:opacity .25s}
+ .alive .cap strong{font-size:clamp(15px,1.5vw,22px);font-stretch:58%;transition:font-stretch .6s cubic-bezier(.3,0,.1,1)}
+ .alive .cap small{font-size:clamp(12px,1vw,15px)}
+ .alive .on .cap{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:14px;padding-top:20px}
+ .alive .on .cap strong{font-size:26px;font-stretch:125%}
+ .alive .shots{flex:1;width:100%}
+ /* The picture keeps its full size and is moved so the interesting part sits in the slit. */
+ .alive .shots img{inset:0 auto auto 50%;width:calc(var(--h)*1.6);max-width:none;height:var(--h);translate:calc(var(--at)*-100%) 0;transition:translate .6s cubic-bezier(.3,0,.1,1),width .6s cubic-bezier(.3,0,.1,1),height .6s cubic-bezier(.3,0,.1,1),opacity .5s}
+ .alive .on .shots img{translate:-50% 0}
+ .alive .spine{display:grid;place-items:center;position:absolute;inset:0;z-index:2;background:var(--ground);writing-mode:vertical-rl;font:900 clamp(20px,2vw,30px)/1 var(--display);font-stretch:85%;white-space:nowrap;opacity:0;transition:opacity .3s}
+ .picked li:not(.on) .spine{opacity:1}
+ .picked li:not(.on) .cap{opacity:0}
+ .picked li:not(.on) .slit{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 22%,transparent)}
+ .alive .on .slit{box-shadow:0 0 0 2px var(--ink)}
+ .alive .about{position:absolute;left:0;right:max(0px,72px - var(--edge));bottom:0;height:178px;padding:0;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;align-content:center;gap:clamp(20px,3vw,48px)}
+ .alive .go{flex-direction:column;align-items:stretch;text-align:center}
+ .alive .go>*{justify-content:center}
+}
+@media(min-width:901px) and (hover:hover){
+ .alive:not(.picked) li:hover{flex-grow:1.35}
+ .picked li:not(.on):hover{flex-grow:1.35}
+}
+@media(prefers-reduced-motion:no-preference){.alive .about{animation:arrive .5s .15s both}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.look,.look *{transition:none!important}}
+
+.yours{background:var(--ground);color:var(--ink);padding:clamp(64px,9vw,140px) var(--edge)}
+.yours h2,.peek h2{font-weight:900;font-stretch:68%;font-size:clamp(46px,7vw,104px);line-height:.92;letter-spacing:-.025em}
+.yours p{margin:20px 0 28px;font-size:19px}
+
+/* The same slits as a row of links, on the services page */
+.peek{--ink:#0d1640;--ground:#fff;padding:0 var(--edge) clamp(72px,9vw,130px)}
+.peek ul{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(6px,.7vw,10px);margin:clamp(28px,4vw,56px) 0 28px}
+.peek li a{display:block;border-radius:16px;overflow:hidden;background:var(--ground);color:var(--ink);text-decoration:none}
+.peek .shots{height:clamp(200px,30vw,420px)}
+.peek .shots img{--h:clamp(200px,30vw,420px);inset:0 auto auto 50%;width:calc(var(--h)*1.6);max-width:none;height:var(--h);translate:calc(var(--at)*-100%) 0;transition:scale .4s;transform-origin:calc(var(--at)*100%) 60%}
+.peek a:hover .shots img{scale:1.06}
+.peek strong{display:block;padding:14px 10px;font:900 clamp(14px,1.4vw,20px)/1.05 var(--display);font-stretch:58%;min-height:3.6em}
+@media(max-width:760px){.peek ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
